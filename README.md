@@ -1,43 +1,47 @@
 # WACC Calculator
 
-**Free standalone Weighted Average Cost of Capital calculator** by [Eleanor Ridge](https://github.com/shimrana00-ux).
+**Weighted Average Cost of Capital from market values of equity and debt.**
 
-Calculate WACC from market values of equity and debt, cost of equity, pre-tax cost of debt, and tax rate.
+[![Live Demo](https://img.shields.io/badge/Live-Demo-16a34a?style=for-the-badge)](https://shimrana00-ux.github.io/wacc-calculator/)
+[![Free](https://img.shields.io/badge/Free-Forever-0b3d2e?style=for-the-badge)](https://shimrana00-ux.github.io/wacc-calculator/)
+[![MIT](https://img.shields.io/badge/License-MIT-111827?style=for-the-badge)](LICENSE)
 
-**Live tool:** [https://shimrana00-ux.github.io/wacc-calculator/](https://shimrana00-ux.github.io/wacc-calculator/)
-
-## Formula
-
-```
-WACC = (E / V) × Re + (D / V) × Rd × (1 − Tc)
-```
-
-Where:
-- **E** = Market value of equity
-- **D** = Market value of debt
-- **V** = E + D
-- **Re** = Cost of equity
-- **Rd** = Pre-tax cost of debt
-- **Tc** = Corporate tax rate
-
-## Features
-- Instant calculation as you type
-- Clear equity / debt weight breakdown
-- Clean, mobile-friendly interface
-- 100% client-side — no data leaves your browser
-
-## Usage
-1. Enter market value of equity and debt (same units)
-2. Enter cost of equity (%)
-3. Enter pre-tax cost of debt (%)
-4. Enter tax rate (%)
-5. WACC and capital structure weights update live
-
-## Disclaimer
-For educational purposes only. This is not financial advice. Always use market values rather than book values where possible, and consider the full context of the business and capital structure.
-
-## License
-MIT — see [LICENSE](LICENSE)
+**[▶ Open the live tool](https://shimrana00-ux.github.io/wacc-calculator/)**
 
 ---
-Part of the [Eleanor Ridge](https://github.com/shimrana00-ux) free tools suite.
+
+## What it does
+
+Computes the **after-tax WACC** using market values of equity and debt, cost of equity, pre-tax cost of debt, and the tax rate.
+
+```
+WACC = (E/V × Ke) + (D/V × Kd × (1 − tax))
+```
+
+Use this as the discount rate in DCF models and as the hurdle rate when comparing ROIC.
+
+---
+
+## Features
+
+- Live equity/debt weights + WACC
+- Contextual insight based on the resulting rate
+- Reset + Copy results
+- 100% client-side
+- Design System V3 UI
+
+---
+
+## Part of Eleanor Ridge
+
+One of **200 free quantitative finance tools**.  
+→ [Browse the full catalog](https://shimrana00-ux.github.io/fin/)  
+→ [GitHub](https://github.com/shimrana00-ux)
+
+## Disclaimer
+
+For education only. Prefer market values over book values. Not financial advice.
+
+## License
+
+MIT
