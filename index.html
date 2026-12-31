@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>WACC Calculator — Eleanor Ridge</title>
-  <meta name="description" content="Free standalone WACC calculator from market values of equity and debt. Part of Eleanor Ridge — 200 free quantitative finance tools.">
+  <meta name="description" content="Calculate weighted average cost of capital using market-value capital weights, cost of equity, after-tax cost of debt, and a transparent formula. Free Eleanor Ridge finance tool.">
+  <link rel="canonical" href="https://shimrana00-ux.github.io/wacc-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WACC Calculator — Eleanor Ridge">
+  <meta property="og:description" content="Calculate weighted average cost of capital with transparent capital weights and after-tax debt cost.">
+  <meta property="og:url" content="https://shimrana00-ux.github.io/wacc-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="WACC Calculator — Eleanor Ridge">
+  <meta name="twitter:description" content="Calculate weighted average cost of capital with transparent capital weights and after-tax debt cost.">
   <meta name="theme-color" content="#050d0a">
   <meta name="color-scheme" content="dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,7 +142,7 @@
       <a href="https://shimrana00-ux.github.io/roic-calculator/">ROIC</a>
       <a href="https://shimrana00-ux.github.io/dcf-valuation-calculator/">DCF</a>
       <a href="https://shimrana00-ux.github.io/sharpe-ratio-calculator/">Sharpe</a>
-      <a href="https://shimrana00-ux.github.io/fin/">All 200 tools</a>
+      <a href="https://shimrana00-ux.github.io/apex-stack/portfolio/">Explore the portfolio</a>
     </nav>
 
     <footer>
@@ -146,39 +154,56 @@
   <script>
     (function(){
       const $=id=>document.getElementById(id);
-      const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:0};
       const defaults={eq:"800",de:"200",ce:"10",cd:"6",tx:"25"};
-
+      const ids=Object.keys(defaults);
+      const read=id=>{
+        const raw=$(id).value.trim();
+        if(raw==="") return null;
+        const value=Number(raw);
+        return Number.isFinite(value)?value:null;
+      };
+      const showInvalid=message=>{
+        $("wacc-value").textContent="—";
+        $("we-value").textContent="—";
+        $("wd-value").textContent="—";
+        $("insight").textContent=message;
+      };
       function calc(){
-        const eq=num("eq"),de=num("de"),ce=num("ce"),cd=num("cd"),tx=num("tx");
-        const total=eq+de||1;
-        const we=eq/total, wd=de/total;
-        const wacc=we*ce + wd*cd*(1-tx/100);
-
+        const values=Object.fromEntries(ids.map(id=>[id,read(id)]));
+        if(ids.some(id=>values[id]===null)){
+          showInvalid("Enter a valid number in every field. Blank and non-finite values are not treated as zero.");
+          return;
+        }
+        const {eq,de,ce,cd,tx}=values;
+        if(eq<0||de<0){showInvalid("Market values of equity and debt must be zero or greater.");return;}
+        if(eq+de<=0){showInvalid("Total market value of capital must be greater than zero.");return;}
+        if(ce<0||ce>100){showInvalid("Cost of equity must be between 0% and 100%.");return;}
+        if(cd<0||cd>100){showInvalid("Pre-tax cost of debt must be between 0% and 100%.");return;}
+        if(tx<0||tx>100){showInvalid("Tax rate must be between 0% and 100%.");return;}
+        const total=eq+de, we=eq/total, wd=de/total;
+        const wacc=we*ce+wd*cd*(1-tx/100);
         $("wacc-value").textContent=wacc.toLocaleString(undefined,{maximumFractionDigits:2})+"%";
         $("we-value").textContent=(we*100).toLocaleString(undefined,{maximumFractionDigits:1})+"%";
         $("wd-value").textContent=(wd*100).toLocaleString(undefined,{maximumFractionDigits:1})+"%";
-
-        let insight="";
-        if(total<=0) insight="<strong>Insight:</strong> Enter positive equity or debt values.";
-        else if(wacc<6) insight="<strong>Insight:</strong> Low WACC — capital is relatively cheap. Check if costs of equity/debt are realistic.";
-        else if(wacc>12) insight="<strong>Insight:</strong> Elevated WACC — higher hurdle rate for value-creating projects.";
-        else insight="<strong>Insight:</strong> Balanced capital structure. Use this WACC as the discount rate in DCF models.";
-        $("insight").innerHTML=insight;
+        let insight;
+        if(wacc<6) insight="Low WACC — capital is relatively cheap. Check whether the estimated capital costs are realistic.";
+        else if(wacc>12) insight="Elevated WACC — projects generally need higher expected returns to create value.";
+        else insight="Use this estimate as an input to valuation models, while checking that the rate matches the cash flows and risk.";
+        $("insight").textContent=insight;
       }
-
-      ["eq","de","ce","cd","tx"].forEach(id=>$(id).addEventListener("input",calc));
-
+      ids.forEach(id=>$(id).addEventListener("input",calc));
       $("reset-btn").addEventListener("click",()=>{
         Object.entries(defaults).forEach(([id,val])=>$(id).value=val);
         calc();
       });
-
       $("copy-btn").addEventListener("click",async()=>{
-        const text=[`WACC: ${$("wacc-value").textContent}`,`Equity weight: ${$("we-value").textContent}`,`Debt weight: ${$("wd-value").textContent}`].join("\n");
-        try{await navigator.clipboard.writeText(text);const b=$("copy-btn");b.textContent="Copied";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy results";b.classList.remove("copied")},1600)}catch(e){}
+        const result=[`WACC: ${$("wacc-value").textContent}`,`Equity weight: ${$("we-value").textContent}`,`Debt weight: ${$("wd-value").textContent}`].join("\n");
+        try{
+          await navigator.clipboard.writeText(result);
+          const b=$("copy-btn");b.textContent="Copied";b.classList.add("copied");
+          setTimeout(()=>{b.textContent="Copy results";b.classList.remove("copied")},1600);
+        }catch(e){$("insight").textContent="Clipboard access is unavailable in this browser context.";}
       });
-
       calc();
     })();
   </script>
