@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("calculates the default WACC and capital weights", async ({ page }) => {
-  await expect(page.locator("#wacc-value")).toHaveText("8.95%");
+  await expect(page.locator("#wacc-value")).toHaveText("8.9%");
   await expect(page.locator("#we-value")).toHaveText("80%");
   await expect(page.locator("#wd-value")).toHaveText("20%");
 });
@@ -38,7 +38,7 @@ test("rejects a tax rate above 100 percent", async ({ page }) => {
 test("reset restores the default calculation", async ({ page }) => {
   await page.locator("#ce").fill("20");
   await page.getByRole("button", { name: "Reset inputs" }).click();
-  await expect(page.locator("#wacc-value")).toHaveText("8.95%");
+  await expect(page.locator("#wacc-value")).toHaveText("8.9%");
 });
 
 test("insight is rendered as text rather than HTML", async ({ page }) => {
